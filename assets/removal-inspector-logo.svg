@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 930" role="img" aria-labelledby="title desc">
+<title id="title">Removal Inspector — Financial Education</title><desc id="desc">Blue and green shield logo with RI initials, magnifying glass and check mark, checklist and circuit details.</desc>
+<rect width="1000" height="930" rx="24" fill="#0d0d1b"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M500 24 632 40 744 80 800 164 800 430 Q790 660 500 820 Q210 660 200 430 L200 164 256 80 368 40Z" stroke="#087de0" stroke-width="27"/>
+<path d="M500 49 618 63 722 100 773 178 773 425 Q763 635 500 785 Q237 635 227 425 L227 178 278 100 382 63Z" stroke="#1167ad" stroke-width="8"/>
+<g stroke="#18d69a" stroke-width="5"><path d="M176 150 120 200 120 320 M824 150 880 200 880 320 M190 550 130 610 130 690 M810 550 870 610 870 690 M330 795 260 850 M670 795 740 850"/></g>
+<g stroke="#1685d9" stroke-width="5"><path d="M250 82 200 30 M750 82 800 30 M210 720 150 770 M790 720 850 770 M340 45 330 15 M660 45 670 15"/></g>
+<g fill="#0d0d1b" stroke="#18d69a" stroke-width="5"><circle cx="120" cy="200" r="8"/><circle cx="120" cy="320" r="8"/><circle cx="880" cy="200" r="8"/><circle cx="880" cy="320" r="8"/><circle cx="130" cy="690" r="8"/><circle cx="870" cy="690" r="8"/><circle cx="260" cy="850" r="8"/><circle cx="740" cy="850" r="8"/></g>
+</g>
+<text x="500" y="245" text-anchor="middle" font-family="Arial,sans-serif" font-size="190" font-weight="700" letter-spacing="-12" fill="#12d49a">RI</text>
+<g fill="none" stroke="#087de0" stroke-width="22" stroke-linecap="round"><circle cx="500" cy="410" r="112"/></g>
+<path d="m438 407 48 49 88-98" fill="none" stroke="#16d89b" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M385 540h150v158H385z" fill="#0d0d1b" stroke="#087de0" stroke-width="12" stroke-linejoin="round"/>
+<g fill="none" stroke="#16d89b" stroke-width="9" stroke-linecap="round"><rect x="410" y="565" width="22" height="22" rx="4"/><path d="M450 576h62"/><rect x="410" y="610" width="22" height="22" rx="4"/><path d="M450 621h62"/><rect x="410" y="655" width="22" height="22" rx="4"/><path d="M450 666h62"/></g>
+<g transform="rotate(-43 680 590)"><rect x="630" y="530" width="100" height="210" rx="22" fill="#087de0"/><path d="M680 560v155" stroke="#0d0d1b" stroke-width="5"/><circle cx="680" cy="578" r="6" fill="#0d0d1b"/><circle cx="680" cy="690" r="6" fill="#0d0d1b"/></g>
+<text x="500" y="875" text-anchor="middle" font-family="Arial,sans-serif" font-size="57" font-weight="700" letter-spacing="5" fill="#16d69a">REMOVAL INSPECTOR</text>
+<text x="500" y="916" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="600" letter-spacing="8" fill="#1685e5">FINANCIAL EDUCATION</text>
+</svg>
