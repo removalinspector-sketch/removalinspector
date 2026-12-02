@@ -92,14 +92,14 @@ header{position:sticky;top:0;z-index:60;background:rgba(11,15,30,.85);backdrop-f
 .brand-name .t1{font-weight:800;font-size:16px;letter-spacing:.06em;color:var(--green);text-transform:uppercase}
 .brand-name .t2{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--blue-2);font-weight:600;margin-top:3px}
 .nav-links{display:flex;gap:4px;align-items:center}
-.nav-links a{font-size:13px;color:var(--muted);padding:8px 13px;border-radius:8px;transition:all .2s;font-weight:500;position:relative}
+.nav-links a{font-size:13px;color:var(--muted);min-height:44px;display:inline-flex;align-items:center;padding:8px 13px;border-radius:8px;transition:all .2s;font-weight:500;position:relative}
 .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .nav-links a.active{color:var(--green)}
 .nav-links a.active::after{content:"";position:absolute;bottom:2px;left:13px;right:13px;height:2px;background:var(--green);border-radius:2px}
 .nav-cta{display:flex;align-items:center;gap:14px;flex-shrink:0}
 .nav-phone{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted)}
 .nav-phone i{color:var(--green);width:15px;height:15px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;border-radius:10px;padding:12px 22px;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:8px;font-weight:700;font-size:14px;border-radius:10px;padding:12px 22px;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap;letter-spacing:.01em}
 .btn:active{transform:translateY(1px)}
 .btn-primary{background:var(--grad-cta);color:#04140C;box-shadow:0 4px 20px rgba(0,227,138,.35),inset 0 1px 0 rgba(255,255,255,.4)}
 .btn-primary:hover{box-shadow:0 6px 28px rgba(0,227,138,.5);transform:translateY(-1px)}
@@ -544,7 +544,8 @@ table.compare { min-width:680px; }
   ]
 }
 </script>
-<link rel="stylesheet" href="/design-refresh.css">
+<link rel="preload" href="/design-refresh.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/design-refresh.css"></noscript>
   <meta name="google-adsense-account" content="ca-pub-9676000995452699">
 
 
@@ -880,7 +881,7 @@ table.compare { min-width:680px; }
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <div class="brand"><img src=""/assets/removal-inspector-logo.svg" alt="Removal Inspector" width="1000" height="930" loading="lazy" decoding="async" style="height:40px"><span class="brand-name"><div class="t1" style="font-size:14px">Removal Inspector</div><div class="t2">Financial Education · SA</div></span></div>
+        <div class="brand"><img src="/assets/removal-inspector-logo.svg" alt="Removal Inspector" width="1000" height="930" loading="lazy" decoding="async" style="height:40px"><span class="brand-name"><div class="t1" style="font-size:14px">Removal Inspector</div><div class="t2">Financial Education · SA</div></span></div>
         <p>Free educational guidance about adverse information (historically called blacklisting), credit-report entries and possible next steps. We do not lodge disputes on your behalf. We do not issue Form 19. Ask your registered debt counsellor which clearance process and documents apply to your circumstances.</p>
       </div>
       <div class="foot-col"><h4>Free Guides</h4><ul>
