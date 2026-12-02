@@ -1,0 +1,30 @@
+/* Removal Inspector — Financial Clarity design system */
+:root{
+ --ri-navy:#102A43;--ri-blue:#1769AA;--ri-blue-light:#2D82C7;
+ --ri-green:#10B981;--ri-green-dark:#0D9F70;--ri-bg:#F4F7FB;
+ --ri-surface:#FFFFFF;--ri-soft:#EAF2F8;--ri-text:#183247;
+ --ri-muted:#526779;--ri-line:rgba(28,65,92,.14);
+ color-scheme:light;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ri-bg)!important;color:var(--ri-text)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+body:before{background:radial-gradient(700px 420px at 90% 0%,rgba(23,105,170,.07),transparent 65%),radial-gradient(650px 440px at 0% 35%,rgba(16,185,129,.06),transparent 65%)!important}
+header,.top,.topbar{background:rgba(255,255,255,.96)!important;color:var(--ri-text)!important;border-color:var(--ri-line)!important;box-shadow:0 3px 18px rgba(16,42,67,.045)}
+header a,.top a,.brand,.nav a{color:var(--ri-navy)!important}
+a{color:var(--ri-blue)!important}
+a:hover{color:var(--ri-green-dark)!important}
+h1,h2,h3,h4,strong{color:var(--ri-navy)}
+p,li,label,small{color:inherit}
+main,.wrap,.container{color:var(--ri-text)}
+.card,.panel,.box,.tool-card,.article-card,.result,.checker,.calculator,.faq-item,.guide-card,.content-card{
+ background:var(--ri-surface)!important;color:var(--ri-text)!important;border:1px solid var(--ri-line)!important;
+ border-radius:14px;box-shadow:0 5px 18px rgba(16,42,67,.035)
+}
+input,select,textarea{background:#fff!important;color:var(--ri-text)!important;border:1px solid rgba(28,65,92,.22)!important;border-radius:8px}
+button,.button,.btn,[type=submit]{background:linear-gradient(135deg,var(--ri-green),var(--ri-green-dark))!important;color:#fff!important;border:0!important;border-radius:9px;font-weight:700}
+button:hover,.button:hover,.btn:hover,[type=submit]:hover{filter:brightness(.96)}
+hr{border:0;border-top:1px solid var(--ri-line)}
+footer{background:var(--ri-navy)!important;color:#EAF2F8!important}
+footer p,footer li,footer small,footer a{color:#D4E0E9!important}
+.badge,.eyebrow,.tag{color:var(--ri-green-dark)}
+@media(max-width:700px){header nav,.nav{flex-wrap:wrap}main{padding-left:16px!important;padding-right:16px!important}}
