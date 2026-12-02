@@ -8,6 +8,6 @@
   "background_color": "#f3f7fb",
   "theme_color": "#10243a",
   "icons": [
-    {"src": "/assets/zanzihub-logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+    {"src": "/assets/zanzihub-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ]
 }
