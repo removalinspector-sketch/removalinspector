@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10243a">
+<meta name="theme-color" content="#10243a"><meta name="color-scheme" content="light dark"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ZanziHub">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>ZanziHub | Games, Jobs, Sports, Tools & Quizzes</title>
 <meta name="description" content="Explore free browser games, practical online tools, quizzes, South African job resources, sports coverage and trending stories on ZanziHub.">
@@ -31,6 +31,10 @@ section{padding:54px 0}.section-head{display:flex;justify-content:space-between;
 .game-box{background:linear-gradient(135deg,#10243a,#173d58);color:white;border-radius:var(--radius);padding:24px}.game-box p{color:#c9d9e6}.game-row{display:flex;gap:8px;margin-top:14px}.game-row input{min-width:0;flex:1;padding:11px;border-radius:10px;border:0}.game-box .btn{background:var(--green)}
 .quiz-answers{display:grid;gap:8px;margin-top:12px}.quiz-answers button{border:1px solid var(--line);background:#f6f9fc;text-align:left;border-radius:10px;padding:11px;font-weight:700;cursor:pointer}.quiz-answers button:hover{border-color:var(--blue)}
 .note{font-size:12px;color:var(--muted);margin-top:15px}
+.hub-search{display:flex;gap:9px;max-width:650px;margin-top:22px}.hub-search input{flex:1;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink);box-shadow:0 8px 25px rgba(16,36,58,.06)}.hub-search button,.nav-tools button{border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:white;color:var(--ink);font-weight:800;cursor:pointer}.search-status{font-size:13px;color:var(--muted);min-height:22px;margin-top:7px}.nav-tools{display:flex;align-items:center;gap:8px}.cat{position:relative}.cat[hidden],.resource[hidden]{display:none!important}.install-btn{display:none}.install-btn.visible{display:inline-flex}.offline-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+body.dark{--bg:#0b1520;--ink:#e8f0f7;--muted:#a9bac9;--line:#26394a;--card:#122131;--navy:#07111b;--shadow:0 14px 40px rgba(0,0,0,.25);background:var(--bg);color:var(--ink)}
+body.dark header,body.dark .panel,body.dark .cat,body.dark .tool-grid,body.dark .hub-search input{background:#122131;color:var(--ink)}body.dark .links{background:#122131}body.dark .links a{color:#c7d5e0}body.dark .menu,body.dark .nav-tools button,body.dark .hub-search button{background:#1a3043;color:var(--ink);border-color:var(--line)}body.dark .tool,body.dark .resource,body.dark .quiz-answers button{background:#182b3c;color:var(--ink);border-color:var(--line)}body.dark input{background:#0b1926;color:var(--ink);border-color:var(--line)}body.dark .cat-icon{background:#1c3448}
+@media(max-width:850px){.nav-tools{margin-left:auto}.hub-search{max-width:100%}}@media(max-width:560px){.hub-search{flex-direction:column}.hub-search button{min-height:46px}}
 footer{background:#0c1b2b;color:#c3d1dd;padding:38px 0 22px;margin-top:30px}.foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.foot strong{color:white;font-size:20px}.foot p{max-width:480px;font-size:13px}.foot-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:25px;padding-top:15px;font-size:12px;color:#94a8ba}
 @media(max-width:850px){.links{display:none;position:absolute;top:74px;left:0;right:0;background:white;padding:12px 18px 18px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.links.open{display:flex}.links a{padding:12px}.menu{display:block}.hero-grid{grid-template-columns:1fr}.hero{padding-top:45px}.category-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.shell{width:min(100% - 28px,1160px)}.topline .shell{justify-content:center}.nav{height:66px}.links{top:66px}.brand{font-size:20px}.hero{padding:38px 0 28px}h1{letter-spacing:-1.5px}.lead{font-size:16px}.category-grid,.two-col,.tool-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:8px}.quick-grid{gap:8px}.quick{padding:13px}.game-row{flex-direction:column}}
@@ -42,12 +46,12 @@ footer{background:#0c1b2b;color:#c3d1dd;padding:38px 0 22px;margin-top:30px}.foo
 <a class="brand" href="/" aria-label="ZanziHub home"><span class="brand-mark">Z</span><span>ZanziHub</span></a>
 <nav class="links" id="navLinks" aria-label="Main navigation">
 <a href="#explore">Explore</a><a href="/jobs/">Jobs</a><a href="/sports/">Sports</a><a href="/trending/">Trending</a><a href="/tools/">Free tools</a><a href="/quizzes/">Quizzes</a><a href="/games/">Games</a>
-</nav><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+</nav><div class="nav-tools"><button type="button" id="themeBtn" aria-label="Switch colour theme">☾ Theme</button><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button></div>
 </div></header>
 <main>
 <section class="hero"><div class="shell hero-grid">
 <div><span class="eyebrow">Your daily digital hub</span><h1>Discover more.<br><em>Do more online.</em></h1><p class="lead">Free games, useful tools, quizzes, South African job resources, sports coverage and stories worth exploring — all in one place.</p>
-<div class="actions"><a class="btn green" href="#explore">Explore ZanziHub ↓</a><a class="btn light" href="/tools/">Try a free tool</a></div></div>
+<div class="actions"><a class="btn green" href="#explore">Explore ZanziHub ↓</a><a class="btn light" href="/tools/">Try a free tool</a><button class="btn light install-btn" id="installBtn" type="button">＋ Install app</button></div><form class="hub-search" id="hubSearch" role="search"><input id="hubSearchInput" type="search" placeholder="Search games, jobs, sports, tools…" aria-label="Search ZanziHub categories"><button type="submit">Search hub</button></form><div class="search-status" id="searchStatus" aria-live="polite">Search across the hub to find a section or resource.</div></div>
 <div class="hero-panel"><div class="panel-head"><span>Explore something new</span><span><i class="live-dot"></i>Open access</span></div><div class="quick-grid">
 <a class="quick" href="/games/"><span class="ico">🎮</span><b>Play a game</b><small>Quick browser fun</small></a>
 <a class="quick" href="/jobs/"><span class="ico">💼</span><b>Find opportunities</b><small>South African job resources</small></a>
