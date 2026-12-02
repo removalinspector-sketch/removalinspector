@@ -1,0 +1,11 @@
+{
+  "name": "ZanziHub — Play, Learn, Explore",
+  "short_name": "ZanziHub",
+  "description": "Free games, South African jobs resources, sports, trending stories, tools and quizzes.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f8fc",
+  "theme_color": "#10243a",
+  "icons": [{"src": "/assets/zanzihub-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}

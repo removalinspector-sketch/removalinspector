@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10243a">
+<meta name="theme-color" content="#10243a"><meta name="color-scheme" content="light dark"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/assets/zanzihub-icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ZanziHub">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>ZanziHub | Games, Jobs, Sports, Tools & Quizzes</title>
 <meta name="description" content="Explore free browser games, practical online tools, quizzes, South African job resources, sports coverage and trending stories on ZanziHub.">
@@ -34,6 +34,59 @@ section{padding:54px 0}.section-head{display:flex;justify-content:space-between;
 footer{background:#0c1b2b;color:#c3d1dd;padding:38px 0 22px;margin-top:30px}.foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.foot strong{color:white;font-size:20px}.foot p{max-width:480px;font-size:13px}.foot-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:25px;padding-top:15px;font-size:12px;color:#94a8ba}
 @media(max-width:850px){.links{display:none;position:absolute;top:74px;left:0;right:0;background:white;padding:12px 18px 18px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.links.open{display:flex}.links a{padding:12px}.menu{display:block}.hero-grid{grid-template-columns:1fr}.hero{padding-top:45px}.category-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.shell{width:min(100% - 28px,1160px)}.topline .shell{justify-content:center}.nav{height:66px}.links{top:66px}.brand{font-size:20px}.hero{padding:38px 0 28px}h1{letter-spacing:-1.5px}.lead{font-size:16px}.category-grid,.two-col,.tool-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:8px}.quick-grid{gap:8px}.quick{padding:13px}.game-row{flex-direction:column}}
+
+/* ZanziHub premium visual system */
+:root{--bg:#f4f8fc;--ink:#10263c;--muted:#63788d;--blue:#176fe5;--green:#12b981;--line:#dbe6f1;--card:#fff;--navy:#0c1d31;--shadow:0 18px 50px rgba(18,48,78,.10);--radius:22px}
+body{background:linear-gradient(180deg,#f7fbff 0%,#f1f6fb 55%,#f7fafc 100%)}
+.topline{background:linear-gradient(90deg,#07182c,#103b58 58%,#07543f)}
+header{background:rgba(255,255,255,.88);box-shadow:0 8px 30px rgba(18,48,78,.045)}
+.links a{transition:background .18s,color .18s,transform .18s}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:76px 0 58px;background:radial-gradient(ellipse at 88% 14%,rgba(18,185,129,.18),transparent 32%),radial-gradient(ellipse at 8% 25%,rgba(23,111,229,.18),transparent 34%),linear-gradient(135deg,#f7fbff,#edf6fc 58%,#effaf6)}
+.hero:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;border:1px solid rgba(23,111,229,.10);border-radius:50%;right:-190px;bottom:-290px;box-shadow:0 0 0 35px rgba(23,111,229,.025),0 0 0 70px rgba(18,185,129,.025)}
+.eyebrow{background:rgba(18,185,129,.12);color:#087b58;border:1px solid rgba(18,185,129,.18)}
+h1{font-weight:850;letter-spacing:-3.1px}
+.hero h1 em{background:linear-gradient(95deg,#176fe5,#10a978);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{line-height:1.75}
+.btn{box-shadow:0 8px 20px rgba(23,111,229,.18);transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(23,111,229,.22)}
+.btn.green{background:linear-gradient(100deg,#0da978,#16bd83)}
+.hero-panel{background:linear-gradient(145deg,#0b1c30,#123d58 68%,#075541);border:1px solid rgba(255,255,255,.13);box-shadow:0 24px 60px rgba(6,30,52,.22)}
+.quick{backdrop-filter:blur(10px);transition:transform .2s,background .2s,border-color .2s}
+.quick:hover{transform:translateY(-3px);background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.27)}
+.category-grid{gap:19px}
+.cat{border-radius:22px;box-shadow:0 8px 28px rgba(16,42,68,.045);transition:transform .22s,box-shadow .22s,border-color .22s}
+.cat:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(16,42,68,.11);border-color:#b6d4ed}
+.cat-icon{background:linear-gradient(145deg,#eaf3ff,#e7faf2);border:1px solid rgba(23,111,229,.08)}
+.panel{box-shadow:0 8px 28px rgba(16,42,68,.045)}
+.resource{transition:transform .18s,background .18s}
+.resource:hover{transform:translateX(3px);background:#eaf3fb}
+.tool{border-radius:17px;background:linear-gradient(145deg,#f8fbff,#f0f7fb)}
+.game-box{background:radial-gradient(circle at 95% 5%,rgba(18,185,129,.24),transparent 30%),linear-gradient(135deg,#0b1c30,#123d58);box-shadow:0 18px 40px rgba(6,30,52,.16)}
+.hub-search{display:flex;gap:10px;max-width:700px;margin-top:25px;padding:7px;background:rgba(255,255,255,.78);border:1px solid rgba(190,210,228,.75);border-radius:17px;box-shadow:0 12px 35px rgba(16,42,68,.07);backdrop-filter:blur(12px)}
+.hub-search input{flex:1;min-width:0;padding:13px 15px;border:0!important;outline:none;background:transparent!important;box-shadow:none!important;color:var(--ink)}
+.hub-search button,.nav-tools button{border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:#fff;color:var(--ink);font-weight:800;cursor:pointer}
+.hub-search button{background:linear-gradient(100deg,#176fe5,#1688c9);color:#fff;border:0;padding-inline:19px}
+.search-status{font-size:13px;color:var(--muted);min-height:22px;margin:7px 0 0 8px}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.cat[hidden],.resource[hidden]{display:none!important}
+.install-btn{display:none}.install-btn.visible{display:inline-flex}
+.brand-mark{filter:drop-shadow(0 3px 5px rgba(23,111,229,.15))}
+body.dark{--bg:#081522;--ink:#edf5fb;--muted:#a8bdcf;--line:#233b50;--card:#102438;--navy:#071321;--shadow:0 18px 48px rgba(0,0,0,.28);background:linear-gradient(180deg,#081522,#0c1c2b 65%,#081522);color:var(--ink)}
+body.dark .topline{background:#06111d}
+body.dark header,body.dark .panel,body.dark .cat,body.dark .tool-grid{background:#102438;color:var(--ink)}
+body.dark .hero{background:radial-gradient(ellipse at 88% 14%,rgba(18,185,129,.14),transparent 32%),radial-gradient(ellipse at 8% 25%,rgba(23,111,229,.18),transparent 34%),linear-gradient(135deg,#0c1d2d,#10293b 58%,#0b3029)}
+body.dark .eyebrow{background:#103d37;color:#82e4c0;border-color:#1c594c}
+body.dark .links a{color:#c7d8e7}body.dark .links a:hover{background:#19364c;color:#fff}
+body.dark .menu,body.dark .nav-tools button,body.dark .hub-search{background:#102438;color:var(--ink);border-color:var(--line)}
+body.dark .hub-search input{color:var(--ink)}
+body.dark .tool,body.dark .resource,body.dark .quiz-answers button{background:#172f43;color:var(--ink);border-color:var(--line)}
+body.dark input{background:#0b1b2a;color:var(--ink);border-color:var(--line)}
+body.dark .cat-icon{background:#18364b}body.dark .resource:hover{background:#1b3a51}
+body.dark .tool-grid .tool{background:#142b3e}
+@media(max-width:850px){.nav-tools{margin-left:auto}.hub-search{max-width:100%}}
+@media(max-width:560px){.hero{padding:48px 0 38px}.hub-search{flex-direction:column}.hub-search button{min-height:46px}.nav{gap:8px}.brand{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -42,12 +95,12 @@ footer{background:#0c1b2b;color:#c3d1dd;padding:38px 0 22px;margin-top:30px}.foo
 <a class="brand" href="/" aria-label="ZanziHub home"><img class="brand-mark" src="/assets/zanzihub-logo.svg" alt="" width="39" height="39"><span>ZanziHub</span></a>
 <nav class="links" id="navLinks" aria-label="Main navigation">
 <a href="#explore">Explore</a><a href="/jobs/">Jobs</a><a href="/sports/">Sports</a><a href="/trending/">Trending</a><a href="/tools/">Free tools</a><a href="/quizzes/">Quizzes</a><a href="/games/">Games</a>
-</nav><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+</nav><div class="nav-tools"><button type="button" id="themeBtn" aria-label="Switch colour theme">☾ Dark</button><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button></div>
 </div></header>
 <main>
 <section class="hero"><div class="shell hero-grid">
 <div><span class="eyebrow">Your daily digital hub</span><h1>Discover more.<br><em>Do more online.</em></h1><p class="lead">Free games, useful tools, quizzes, South African job resources, sports coverage and stories worth exploring — all in one place.</p>
-<div class="actions"><a class="btn green" href="#explore">Explore ZanziHub ↓</a><a class="btn light" href="/tools/">Try a free tool</a></div></div>
+<div class="actions"><a class="btn green" href="#explore">Explore ZanziHub ↓</a><a class="btn light" href="/tools/">Try a free tool</a><button class="btn light install-btn" id="installBtn" type="button">＋ Install app</button></div><form class="hub-search" id="hubSearch" role="search"><input id="hubSearchInput" type="search" placeholder="Search games, jobs, sports, tools…" aria-label="Search ZanziHub categories"><button type="submit">Search hub</button></form><div class="search-status" id="searchStatus" aria-live="polite">Search across the hub to find a section or resource.</div></div>
 <div class="hero-panel"><div class="panel-head"><span>Explore something new</span><span><i class="live-dot"></i>Open access</span></div><div class="quick-grid">
 <a class="quick" href="/games/"><span class="ico">🎮</span><b>Play a game</b><small>Quick browser fun</small></a>
 <a class="quick" href="/jobs/"><span class="ico">💼</span><b>Find opportunities</b><small>South African job resources</small></a>
@@ -97,6 +150,22 @@ footer{background:#0c1b2b;color:#c3d1dd;padding:38px 0 22px;margin-top:30px}.foo
 <footer><div class="shell"><div class="foot"><div><strong>ZanziHub</strong><p>A free digital discovery hub for games, useful tools, career resources, sports and things worth exploring. External websites are operated by their respective owners; verify information directly with the source.</p></div><div class="foot-links"><a href="#explore">Explore</a><a href="#jobs">Jobs</a><a href="#sports">Sports</a><a href="#tools">Tools</a><a href="#play">Games & quizzes</a><a href="/zanzihub-about/">About</a><a href="/zanzihub-privacy/">Privacy</a></div></div><div class="copyright">© <span id="year"></span> ZanziHub. Free to explore. External links open third-party websites.</div></div></footer>
 <script>
 (function(){
+ if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
+ const themeBtn=document.getElementById("themeBtn");
+ const savedTheme=localStorage.getItem("zanzihub-theme");
+ if(savedTheme==="dark")document.body.classList.add("dark");
+ function updateTheme(){themeBtn.textContent=document.body.classList.contains("dark")?"☀ Light":"☾ Dark";}
+ updateTheme();
+ themeBtn.addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("zanzihub-theme",document.body.classList.contains("dark")?"dark":"light");updateTheme();});
+ const searchForm=document.getElementById("hubSearch"),searchInput=document.getElementById("hubSearchInput"),searchStatus=document.getElementById("searchStatus");
+ const searchable=[...document.querySelectorAll(".cat,.resource")];
+ function runSearch(){const q=searchInput.value.trim().toLocaleLowerCase();let shown=0;searchable.forEach(el=>{const match=!q||el.textContent.toLocaleLowerCase().includes(q);el.hidden=!match;if(match)shown++;});searchStatus.textContent=q?(shown+" matching result"+(shown===1?"":"s")+" found. Clear the search to see everything."):"Search across the hub to find a section or resource.";document.getElementById("explore").scrollIntoView({behavior:"smooth",block:"start"});}
+ searchForm.addEventListener("submit",e=>{e.preventDefault();runSearch();});
+ searchInput.addEventListener("input",()=>{if(!searchInput.value.trim()){searchable.forEach(el=>el.hidden=false);searchStatus.textContent="Search across the hub to find a section or resource."; }});
+ const installBtn=document.getElementById("installBtn");let installPrompt=null;
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installBtn.classList.add("visible");});
+ installBtn.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.classList.remove("visible");});
+
  const menu=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
