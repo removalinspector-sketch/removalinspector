@@ -150,6 +150,22 @@ body.dark .tool-grid .tool{background:#142b3e}
 <footer><div class="shell"><div class="foot"><div><strong>ZanziHub</strong><p>A free digital discovery hub for games, useful tools, career resources, sports and things worth exploring. External websites are operated by their respective owners; verify information directly with the source.</p></div><div class="foot-links"><a href="#explore">Explore</a><a href="#jobs">Jobs</a><a href="#sports">Sports</a><a href="#tools">Tools</a><a href="#play">Games & quizzes</a><a href="/zanzihub-about/">About</a><a href="/zanzihub-privacy/">Privacy</a></div></div><div class="copyright">© <span id="year"></span> ZanziHub. Free to explore. External links open third-party websites.</div></div></footer>
 <script>
 (function(){
+ if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
+ const themeBtn=document.getElementById("themeBtn");
+ const savedTheme=localStorage.getItem("zanzihub-theme");
+ if(savedTheme==="dark")document.body.classList.add("dark");
+ function updateTheme(){themeBtn.textContent=document.body.classList.contains("dark")?"☀ Light":"☾ Dark";}
+ updateTheme();
+ themeBtn.addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("zanzihub-theme",document.body.classList.contains("dark")?"dark":"light");updateTheme();});
+ const searchForm=document.getElementById("hubSearch"),searchInput=document.getElementById("hubSearchInput"),searchStatus=document.getElementById("searchStatus");
+ const searchable=[...document.querySelectorAll(".cat,.resource")];
+ function runSearch(){const q=searchInput.value.trim().toLocaleLowerCase();let shown=0;searchable.forEach(el=>{const match=!q||el.textContent.toLocaleLowerCase().includes(q);el.hidden=!match;if(match)shown++;});searchStatus.textContent=q?(shown+" matching result"+(shown===1?"":"s")+" found. Clear the search to see everything."):"Search across the hub to find a section or resource.";document.getElementById("explore").scrollIntoView({behavior:"smooth",block:"start"});}
+ searchForm.addEventListener("submit",e=>{e.preventDefault();runSearch();});
+ searchInput.addEventListener("input",()=>{if(!searchInput.value.trim()){searchable.forEach(el=>el.hidden=false);searchStatus.textContent="Search across the hub to find a section or resource."; }});
+ const installBtn=document.getElementById("installBtn");let installPrompt=null;
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installBtn.classList.add("visible");});
+ installBtn.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.classList.remove("visible");});
+
  const menu=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
