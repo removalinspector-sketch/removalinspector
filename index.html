@@ -110,6 +110,11 @@ body.dark .pulse{background:#102438}
 .pulse span{font-size:12px;color:var(--muted)}
 .section-label{display:flex;align-items:center;gap:9px}
 .section-label:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(18,185,129,.12)}
+/* PayFast-inspired UX principles: clear hierarchy, confident actions, reassurance and mobile-first simplicity. ZanziHub keeps its own blue/green identity. */
+.value-bar{padding:0 0 24px;margin-top:-1px}.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.value-item{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 7px 22px rgba(16,42,68,.045)}.value-icon{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#e8f2ff,#e5f9f0);font-size:18px}.value-item b{display:block;font-size:13px;line-height:1.3}.value-item span{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:3px}.hero-actions-note{font-size:12px;color:var(--muted);margin:12px 0 0 3px}.hero-panel .panel-foot{position:relative;z-index:1;margin-top:17px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:#c6d9e7;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.btn.primary{background:linear-gradient(100deg,#176fe5,#147fc7)}.btn.primary:focus-visible,.btn.green:focus-visible,.btn.light:focus-visible{outline:3px solid rgba(18,185,129,.35);outline-offset:3px}.section-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:19px 21px;border-radius:18px;background:linear-gradient(100deg,#eaf3ff,#e9faf3);border:1px solid #dcebe9}.section-cta p{margin:0;color:#39556d;font-size:14px}.section-cta b{display:block;color:#10263c;font-size:15px;margin-bottom:2px}.section-cta .btn{white-space:nowrap}
+body.dark .value-item{background:#102438;border-color:var(--line)}body.dark .value-icon{background:#18364b}body.dark .value-item span{color:var(--muted)}body.dark .section-cta{background:linear-gradient(100deg,#132e46,#10382f);border-color:var(--line)}body.dark .section-cta p,body.dark .section-cta b{color:var(--ink)}
+@media(max-width:700px){.value-grid{grid-template-columns:1fr}.value-item{padding:13px 15px}.section-cta{align-items:stretch;flex-direction:column}.section-cta .btn{width:100%}}
+
 @media(max-width:850px){.editorial-grid{grid-template-columns:1fr 1fr}.story.feature{grid-row:span 2}}
 @media(max-width:560px){.editorial-grid,.pulse-strip{grid-template-columns:1fr}.story.feature{grid-row:auto;min-height:245px}}
 
@@ -126,14 +131,15 @@ body.dark .pulse{background:#102438}
 <main>
 <section class="hero"><div class="shell hero-grid">
 <div><span class="eyebrow">Your daily digital hub</span><h1>Discover more.<br><em>Do more online.</em></h1><p class="lead">Free games, useful tools, quizzes, South African job resources, sports coverage and stories worth exploring — all in one place.</p>
-<div class="actions"><a class="btn green" href="#explore">Explore ZanziHub ↓</a><a class="btn light" href="/tools/">Try a free tool</a><button class="btn light install-btn" id="installBtn" type="button">＋ Install app</button></div><form class="hub-search" id="hubSearch" role="search"><input id="hubSearchInput" type="search" placeholder="Search games, jobs, sports, tools…" aria-label="Search ZanziHub categories"><button type="submit">Search hub</button></form><div class="search-status" id="searchStatus" aria-live="polite">Search across the hub to find a section or resource.</div></div>
+<div class="actions"><a class="btn primary" href="#explore">Explore categories ↓</a><a class="btn light" href="/tools/">Try a free tool</a><button class="btn light install-btn" id="installBtn" type="button">＋ Install app</button></div><form class="hub-search" id="hubSearch" role="search"><input id="hubSearchInput" type="search" placeholder="Search games, jobs, sports, tools…" aria-label="Search ZanziHub categories"><button type="submit">Search hub</button></form><div class="search-status" id="searchStatus" aria-live="polite">Search across the hub to find a section or resource.</div><p class="hero-actions-note">Free to use · No account needed · Works on mobile</p></div>
 <div class="hero-panel"><div class="panel-head"><span>Explore something new</span><span><i class="live-dot"></i>Open access</span></div><div class="quick-grid">
 <a class="quick" href="/games/"><span class="ico">🎮</span><b>Play a game</b><small>Quick browser fun</small></a>
 <a class="quick" href="/jobs/"><span class="ico">💼</span><b>Find opportunities</b><small>South African job resources</small></a>
 <a class="quick" href="/tools/"><span class="ico">🧮</span><b>Use a free tool</b><small>Everyday calculations</small></a>
 <a class="quick" href="/sports/"><span class="ico">⚽</span><b>Follow sports</b><small>News, teams and results</small></a>
-</div></div>
+<div class="panel-foot"><span>✓ No sign-up required</span><span>✓ Free access to core features</span><span>✓ Mobile-friendly</span></div></div>
 </div></section>
+<div class="value-bar"><div class="shell value-grid"><div class="value-item"><div class="value-icon">⚡</div><div><b>Find it quickly</b><span>Clear categories and direct links to useful resources.</span></div></div><div class="value-item"><div class="value-icon">🔒</div><div><b>Browse with confidence</b><span>No account required for the free tools and games.</span></div></div><div class="value-item"><div class="value-icon">🇿🇦</div><div><b>Built around South Africa</b><span>Local opportunities, practical guides and trusted sources.</span></div></div></div></div>
 <section id="explore"><div class="shell"><div class="section-head"><div><div class="kicker">Explore the hub</div><h2>Six ways to get more from your day</h2></div><p>Start with a category. New guides, tools and interactive features can be added as the platform grows.</p></div>
 <div class="category-grid">
 <a class="cat" href="/games/"><div class="cat-icon">🎮</div><h3>Free Games</h3><p>Play quick browser games and puzzles without downloading an app.</p><span class="text-link">Play now →</span></a>
@@ -142,7 +148,7 @@ body.dark .pulse{background:#102438}
 <a class="cat" href="/trending/"><div class="cat-icon">🔥</div><h3>Trending & Entertainment</h3><p>Discover current conversations, entertainment and news sources.</p><span class="text-link">See what’s trending →</span></a>
 <a class="cat" href="/tools/"><div class="cat-icon">🧮</div><h3>Free Online Tools</h3><p>Calculate VAT, discounts and simple everyday figures in your browser.</p><span class="text-link">Use free tools →</span></a>
 <a class="cat" href="#play"><div class="cat-icon">🧠</div><h3>Quizzes & Trivia</h3><p>Test your general knowledge with a short interactive quiz.</p><span class="text-link">Take the quiz →</span></a>
-</div></div></section>
+</div><div class="section-cta"><p><b>Not sure where to start?</b>Use the hub search to find a tool, job resource, game or topic in seconds.</p><a class="btn green" href="#hubSearch">Search ZanziHub ↑</a></div></div></section>
 
 <section class="originals" id="originals"><div class="shell">
 <div class="section-head"><div><div class="kicker section-label">Made for South Africa</div><h2>ZanziHub Originals</h2></div><p>Practical, locally relevant explainers written for everyday decisions. Clear steps, no copied headlines and no paywall.</p></div>
