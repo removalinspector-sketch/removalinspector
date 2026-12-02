@@ -1,5 +1,5 @@
 const VERSION = "zanzihub-shell-v1";
-const CORE = ["/", "/manifest.webmanifest", "/assets/zanzihub-logo.svg"];
+const CORE = ["/", "/manifest.webmanifest", "/assets/zanzihub-icon.svg", "/offline.html"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
