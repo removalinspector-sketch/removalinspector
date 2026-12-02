@@ -23,15 +23,8 @@ button{margin-top:16px;border:0;border-radius:9px;padding:12px 17px;background:v
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free Financial Calculators South Africa","url":"https://removalinspector.co.za/free-tools/","description":"Free browser-based budget, debt repayment, affordability and interest calculators."}</script>
 
-<!-- Adcash AutoTag: site-wide integration -->
-<script id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js" async></script>
-<script type="text/javascript">
-window.addEventListener('load', function () {
-  if (window.aclib && typeof window.aclib.runAutoTag === 'function') {
-    window.aclib.runAutoTag({ zoneId: 'l8ue0lxmln' });
-  }
-});
-</script>
+
+
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/">REMOVAL INSPECTOR</a><nav class="links" aria-label="Main navigation"><a href="/">Home</a><a href="/learn/">Credit Guides</a><a href="/free-credit-profile-checker/">Free Checker</a><a href="/assistant/">Assistant</a></nav></div></header>
@@ -71,4 +64,5 @@ function repay(){const b=val('balance'),p=val('payment'),r=val('rate')/1200;if(b
 function instalment(){const a=val('loan'),annual=val('loanRate'),n=val('months'),r=annual/1200;if(a<=0||n<1||!Number.isInteger(n)||annual<0||!Number.isFinite(a+annual+n)){show('loanResult','Enter a loan amount above zero, a non-negative rate and a whole number of months.');return}const p=r===0?a/n:a*r/(1-Math.pow(1+r,-n));show('loanResult','<strong>'+money(p)+'</strong>Illustrative monthly instalment over '+n+' months; total payments about '+money(p*n)+'.')}
 function simple(){const p=val('principal'),r=val('simpleRate')/100,t=val('years');if(p<=0||r<0||t<0||!Number.isFinite(p+r+t)){show('simpleResult','Enter a starting amount above zero, and valid non-negative rate and time.');return}const interest=p*r*t;show('simpleResult','<strong>'+money(interest)+'</strong>Interest; estimated total '+money(p+interest)+'.')}
 </script>
+<script src="/cookie-consent.js" defer></script>
 </body></html>
