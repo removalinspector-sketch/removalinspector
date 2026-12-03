@@ -10,7 +10,7 @@
     window.__riAdvertisingLoaded=true;
     var adcash=document.createElement('script');
     adcash.id='aclib';adcash.async=true;adcash.src='https://acscdn.com/script/aclib.js';
-    adcash.onload=function(){if(window.aclib&&typeof window.aclib.runAutoTag==='function'){window.aclib.runAutoTag({zoneId:'l8ue0lxmln'});}};
+    adcash.onload=function(){if(window.aclib&&typeof window.aclib.runAutoTag==='function'){window.aclib.runAutoTag({zoneId:'eoiddwt3ho'});}};
     document.head.appendChild(adcash);
     var adsense=document.createElement('script');
     adsense.async=true;
