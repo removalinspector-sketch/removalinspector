@@ -55,6 +55,7 @@ Meta's own documentation:
 - It does not accept IDs, full credit reports, card details, PINs, passwords, or OTPs.
 - It does not make legal determinations or guarantee credit-record changes.
 - It does not claim PayFast payment verification or WhatsApp file delivery. The existing payment Worker sends email after validated ITN, but its production readiness must be separately completed and tested.
+- Escalation triggers are stored as `needs_human=1` and `human_reason` in D1. This first version has no operator dashboard or push notification yet; a human must inspect the D1 handoff queue until that interface is built.
 
 ## Test checklist before connecting the real number
 
