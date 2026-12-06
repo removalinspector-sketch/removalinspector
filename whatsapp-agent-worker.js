@@ -184,7 +184,7 @@ async function processMessage(env, message, displayName) {
     "INSERT INTO wa_messages (wamid, phone, direction, body, created_at) VALUES (?1, ?2, 'out', ?3, ?4)"
   ).bind(outboundId, phone, reply, Math.floor(Date.now() / 1000)).run();
 }
-async function handleWebhook(request, env) {
+async function handleWebhook(request, env, ctx) {
   if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
   const raw = await request.text();
   if (raw.length > MAX_BODY) return new Response("Payload too large", { status: 413 });
@@ -208,15 +208,12 @@ async function handleWebhook(request, env) {
   }
   // Acknowledge webhook promptly; processing continues as a Worker background task.
   const work = Promise.allSettled(jobs);
-  if (typeof request.cf !== "undefined" && env.EXECUTION_CONTEXT?.waitUntil) {
-    env.EXECUTION_CONTEXT.waitUntil(work);
-  } else {
-    await work;
-  }
+  if (ctx?.waitUntil) ctx.waitUntil(work);
+  else await work;
   return json({ ok: true });
 }
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/webhook" && request.method === "GET") {
       const mode = url.searchParams.get("hub.mode");
@@ -227,7 +224,7 @@ export default {
       }
       return new Response("Forbidden", { status: 403 });
     }
-    if (url.pathname === "/webhook" && request.method === "POST") return handleWebhook(request, env);
+    if (url.pathname === "/webhook" && request.method === "POST") return handleWebhook(request, env, ctx);
     if (url.pathname === "/health" && request.method === "GET") {
       return json({ service: "removal-inspector-whatsapp-agent", status: "ok" });
     }
