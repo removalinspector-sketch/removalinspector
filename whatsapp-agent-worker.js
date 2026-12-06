@@ -179,7 +179,7 @@ async function processMessage(env, message, displayName) {
   if (contact?.opted_out) {
     await env.DB.prepare("UPDATE wa_contacts SET opted_out = 0, updated_at = ?1 WHERE phone = ?2").bind(now, phone).run();
   }
-  const handoff = /\\b(refund|complaint|chargeback|payment|paid|court|judg(e)?ment|prescription|debt counsell?or|speak to (a )?(person|human)|real person|call me|manager|fraud)\\b/i.test(text);
+  const handoff = /\b(refund|complaint|chargeback|payment|paid|court|judg(e)?ment|prescription|debt counsell?or|speak to (a )?(person|human)|real person|call me|manager|fraud)\b/i.test(text);
   if (handoff) {
     await env.DB.prepare(
       "UPDATE wa_contacts SET needs_human = 1, human_reason = ?1, updated_at = ?2 WHERE phone = ?3"
