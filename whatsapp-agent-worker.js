@@ -175,7 +175,16 @@ async function processMessage(env, message, displayName) {
     await sendWhatsAppText(env, phone, "You have been opted out of automated Removal Inspector messages. If you message us again for support, we can respond to that request.");
     return;
   }
-  if (contact?.opted_out) return;
+  // A fresh inbound message re-opens support after a previous opt-out.
+  if (contact?.opted_out) {
+    await env.DB.prepare("UPDATE wa_contacts SET opted_out = 0, updated_at = ?1 WHERE phone = ?2").bind(now, phone).run();
+  }
+  const handoff = /\\b(refund|complaint|chargeback|payment|paid|court|judg(e)?ment|prescription|debt counsell?or|speak to (a )?(person|human)|real person|call me|manager|fraud)\\b/i.test(text);
+  if (handoff) {
+    await env.DB.prepare(
+      "UPDATE wa_contacts SET needs_human = 1, human_reason = ?1, updated_at = ?2 WHERE phone = ?3"
+    ).bind(text.slice(0, 300), now, phone).run();
+  }
 
   const reply = await generateReply(env, phone, text);
   const sent = await sendWhatsAppText(env, phone, reply);
