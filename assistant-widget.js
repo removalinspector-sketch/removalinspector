@@ -65,7 +65,8 @@
   /* High-contrast readability and reliable mobile chat layout. */
   css += `
   #ri-assistant-root{color:#f7fbff!important;font-size:16px!important}
-  #ri-assistant-root .ri-shell{display:flex;flex-direction:column;min-height:0;min-width:0}
+  #ri-assistant-root .ri-shell{display:none;flex-direction:column;min-height:0;min-width:0}
+  #ri-assistant-root .ri-shell.ri-open{display:flex!important}
   #ri-assistant-root .ri-shell .ri-head{flex:0 0 auto;background:#102642!important;color:#fff!important}
   #ri-assistant-root .ri-shell .ri-head strong{color:#fff!important;font-size:17px!important}
   #ri-assistant-root .ri-shell .ri-head small,
@@ -157,8 +158,8 @@
 
   const history=[];
   if(isPage){const title=document.createElement("div");title.innerHTML='<h1 style="color:#eaf2ff;font-size:clamp(28px,5vw,42px);margin:0 0 8px">Removal Inspector AI Assistant</h1><p style="color:#a9bad0;margin:0">Get clear, practical guidance about common South African credit-profile issues.</p>';root.prepend(title);shell.classList.add("ri-open");}
-  launch.addEventListener("click",()=>{ window.location.href="/assistant/"; });
-  root.querySelector(".ri-close").addEventListener("click",()=>shell.classList.remove("ri-open"));
+  launch.addEventListener("click",()=>{shell.classList.add("ri-open");launch.setAttribute("aria-expanded","true");input.focus();});
+  root.querySelector(".ri-close").addEventListener("click",()=>{shell.classList.remove("ri-open");launch.setAttribute("aria-expanded","false");launch.focus();});
   function add(text,who){const el=document.createElement("div");el.className="ri-msg "+(who==="user"?"ri-user":"ri-bot");el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}
   function renderAssistant(el,reply){
     const match=reply.match(/https:\/\/wa\.me\/27757931848(?:\?text=[^\s)<>]*)?/i);
