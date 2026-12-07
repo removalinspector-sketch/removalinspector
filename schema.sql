@@ -11,3 +11,9 @@ CREATE TABLE IF NOT EXISTS payments (
 );
 CREATE INDEX IF NOT EXISTS idx_payments_email_created ON payments (buyer_email, created_at);
 CREATE INDEX IF NOT EXISTS idx_payments_expiry ON payments (expires_at);
+
+CREATE TABLE IF NOT EXISTS download_claim_attempts (
+  ip_hash TEXT PRIMARY KEY,
+  window_start INTEGER NOT NULL,
+  attempts INTEGER NOT NULL
+);
