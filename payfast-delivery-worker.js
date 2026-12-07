@@ -5,8 +5,7 @@
  *   D1 database: DB (run schema.sql)
  *   R2 bucket:   KITS_BUCKET (upload private ZIPs under the keys in PRODUCT_MAP)
  * Required secrets/vars:
- *   PAYFAST_MERCHANT_ID, RESEND_API_KEY
- *   DELIVERY_FROM (verified sender, e.g. Removal Inspector <support@removalinspector.co.za>)
+ *   PAYFAST_MERCHANT_ID
  *   PUBLIC_ORIGIN (https://removalinspector.co.za)
  *   PAYFAST_MODE ("live" or "sandbox")
  *
@@ -55,28 +54,6 @@ function payfastValidateUrl(env) {
     ? "https://sandbox.payfast.co.za/eng/query/validate"
     : "https://www.payfast.co.za/eng/query/validate";
 }
-async function sendDeliveryEmail(env, to, product, url, expiresAt) {
-  if (!env.RESEND_API_KEY || !env.DELIVERY_FROM || !to) {
-    console.error("Delivery email not configured; do not log the token or download URL.");
-    return false;
-  }
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "authorization": `Bearer ${env.RESEND_API_KEY}`,
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      from: env.DELIVERY_FROM,
-      to: [to],
-      subject: `Your Removal Inspector ${product.name} download`,
-      text:
-        `Thank you for your purchase.\n\nProduct: ${product.name}\n\nSecure download (valid for 48 hours):\n${url}\n\nIf the link expires, email support@removalinspector.co.za and include your PayFast payment reference. Do not send card details or identity documents.\n\nRemoval Inspector provides educational self-help resources and does not guarantee a credit-record change.\n\nLink expiry: ${new Date(expiresAt * 1000).toISOString()}`,
-    }),
-  });
-  if (!response.ok) console.error("Delivery email provider returned status", response.status);
-  return response.ok;
-}
 async function handleITN(request, env) {
   if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
   const rawBody = await request.text();
@@ -117,7 +94,6 @@ async function handleITN(request, env) {
   const tokenHash = await sha256Hex(token);
   const now = Math.floor(Date.now() / 1000);
   const expiresAt = now + TOKEN_TTL_SECONDS;
-  const downloadUrl = `${baseOrigin(env)}/api/download?token=${token}`;
 
   // Unique payment ID protects against duplicate notifications/race conditions.
   try {
@@ -140,43 +116,33 @@ async function handleITN(request, env) {
     return new Response("Temporary storage failure", { status: 500 });
   }
 
-  const sent = await sendDeliveryEmail(env, String(data.email_address), product, downloadUrl, expiresAt);
-  if (!sent) {
-    // Payment remains recorded. Support can safely issue a fresh token after checking the payment.
-    console.error("Payment recorded but delivery email failed for payment", String(data.pf_payment_id));
-  }
+  // Email and WhatsApp delivery are disabled. Buyers claim their download on the secure return page.
   return new Response("OK", { status: 200 });
 }
-async function handleReissue(request, env) {
+async function handleClaim(request, env) {
   if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
-  const auth = request.headers.get("authorization") || "";
-  if (!env.DELIVERY_ADMIN_KEY || !safeEqual(auth, `Bearer ${env.DELIVERY_ADMIN_KEY}`)) {
-    return json({ error: "Unauthorized" }, 401);
-  }
   let body;
-  try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
+  try { body = await request.json(); } catch { return json({ error: "Enter your PayFast payment reference and checkout email." }, 400); }
   const paymentId = String(body.pf_payment_id || "").trim();
-  if (!paymentId || paymentId.length > 100) return json({ error: "PayFast payment reference is required." }, 400);
-
-  const payment = await env.DB.prepare(
-    "SELECT pf_payment_id, product_id, buyer_email, status FROM payments WHERE pf_payment_id = ?1"
-  ).bind(paymentId).first();
-  if (!payment || payment.status !== "complete") return json({ error: "No verified completed payment found." }, 404);
-
+  const email = String(body.email || "").trim().toLowerCase();
+  if (!paymentId || paymentId.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Enter a valid PayFast payment reference and checkout email." }, 400);
+  const now = Math.floor(Date.now() / 1000);
+  const ipHash = await sha256Hex(request.headers.get("CF-Connecting-IP") || "unknown");
+  const windowStart = now - (now % 600);
+  const attempts = await env.DB.prepare("INSERT INTO download_claim_attempts (ip_hash, window_start, attempts) VALUES (?1, ?2, 1) ON CONFLICT(ip_hash) DO UPDATE SET attempts = CASE WHEN window_start < ?2 THEN 1 ELSE attempts + 1 END, window_start = CASE WHEN window_start < ?2 THEN ?2 ELSE window_start END RETURNING attempts").bind(ipHash, windowStart).first();
+  if (Number(attempts?.attempts || 0) > 10) return json({ error: "Too many attempts. Please wait 10 minutes and try again." }, 429);
+  const payment = await env.DB.prepare("SELECT pf_payment_id, product_id, buyer_email, status FROM payments WHERE pf_payment_id = ?1").bind(paymentId).first();
+  if (!payment || payment.status !== "complete" || !safeEqual(String(payment.buyer_email || "").trim().toLowerCase(), email)) return json({ error: "We could not verify that payment. Check the reference and the email used at PayFast checkout." }, 403);
   const product = Object.values(PRODUCT_MAP).find(p => p.id === payment.product_id);
-  if (!product) return json({ error: "Product configuration error." }, 500);
+  if (!product) return json({ error: "Product configuration error. Contact support." }, 500);
   const token = randomToken();
   const tokenHash = await sha256Hex(token);
-  const expiresAt = Math.floor(Date.now() / 1000) + TOKEN_TTL_SECONDS;
-  await env.DB.prepare(
-    "UPDATE payments SET token_hash = ?1, expires_at = ?2 WHERE pf_payment_id = ?3 AND status = 'complete'"
-  ).bind(tokenHash, expiresAt, paymentId).run();
-
-  const url = `${baseOrigin(env)}/api/download?token=${token}`;
-  const sent = await sendDeliveryEmail(env, payment.buyer_email, product, url, expiresAt);
-  if (!sent) return json({ error: "Payment is verified, but email delivery failed. Check the email provider configuration and retry." }, 502);
-  return json({ ok: true, product: product.id, expires_at: expiresAt });
+  const expiresAt = now + TOKEN_TTL_SECONDS;
+  const updated = await env.DB.prepare("UPDATE payments SET token_hash = ?1, expires_at = ?2 WHERE pf_payment_id = ?3 AND status = 'complete'").bind(tokenHash, expiresAt, paymentId).run();
+  if (!updated.meta || updated.meta.changes !== 1) return json({ error: "We could not issue the download link. Please try again." }, 503);
+  return json({ ok: true, product: product.name, download_url: baseOrigin(env) + "/api/download?token=" + token, expires_at: expiresAt });
 }
+const PURCHASE_PAGE = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Your download | Removal Inspector</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:#14233b;font:16px/1.55 Arial,sans-serif}.wrap{max-width:620px;margin:8vh auto;padding:24px}.card{background:#fff;border:1px solid #dce5ef;border-radius:18px;padding:30px;box-shadow:0 12px 36px #10233b12}h1{margin:0 0 8px;font-size:28px}p{color:#526174}.tag{color:#087b60;font-weight:700;font-size:13px;letter-spacing:.08em}label{display:block;margin:18px 0 6px;font-weight:700}input{width:100%;padding:14px;border:1px solid #c7d3e0;border-radius:9px;font-size:16px}button,.download{display:inline-block;margin-top:20px;padding:14px 20px;border:0;border-radius:9px;background:#087b60;color:#fff;font-weight:700;text-decoration:none;cursor:pointer;font-size:16px}button{width:100%}.note{font-size:13px;color:#66758a}.error{color:#b42318}.success{color:#087b60;font-weight:700}#result{margin-top:18px}footer{margin-top:20px;font-size:12px;color:#718096}a{color:#087b60}</style></head><body><main class="wrap"><section class="card"><div class="tag">REMOVAL INSPECTOR · SECURE DOWNLOAD</div><h1>Your product download</h1><p>After PayFast confirms your payment, enter the payment reference and the email address you used at checkout. We verify both before releasing the correct product.</p><form id="claim"><label for="ref">PayFast payment reference</label><input id="ref" autocomplete="off" required maxlength="100" placeholder="Enter your PayFast payment ID"><label for="email">Email used at PayFast checkout</label><input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><button id="submit" type="submit">Verify payment and get download</button></form><div id="result" role="status" aria-live="polite"></div><p class="note">Your secure download link is valid for 48 hours. If it expires, return to this page and verify the same payment again to generate a fresh link. Do not share your download link.</p><p class="note">A payment screenshot or a return-page message is not proof of payment. Downloads are released only after PayFast server confirmation.</p><footer>Educational guidance only. No guaranteed credit-record changes. Need help? <a href="mailto:support@removalinspector.co.za">Contact support</a>.</footer></section></main><script>const form=document.getElementById("claim"),button=document.getElementById("submit"),result=document.getElementById("result");form.addEventListener("submit",async function(event){event.preventDefault();button.disabled=true;button.textContent="Checking payment...";result.className="";result.textContent="";try{const response=await fetch("/api/claim",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pf_payment_id:document.getElementById("ref").value.trim(),email:document.getElementById("email").value.trim()})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not verify payment.");const link=document.createElement("a");link.className="download";link.href=data.download_url;link.textContent="Download "+data.product;result.className="success";const message=document.createElement("p");message.textContent="Payment verified. Your product is ready.";result.append(message,link);}catch(error){result.className="error";result.textContent=error.message;}finally{button.disabled=false;button.textContent="Verify payment and get download";}});</script></body></html>';
 async function handleDownload(request, env) {
   if (request.method !== "GET") return new Response("Method not allowed", { status: 405 });
   const token = new URL(request.url).searchParams.get("token") || "";
@@ -210,9 +176,10 @@ async function handleDownload(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/purchase-complete" || url.pathname === "/purchase-complete/") return new Response(PURCHASE_PAGE, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
+    if (url.pathname === "/api/claim") return handleClaim(request, env);
     if (url.pathname === "/api/payfast-itn") return handleITN(request, env);
     if (url.pathname === "/api/download") return handleDownload(request, env);
-    if (url.pathname === "/api/reissue") return handleReissue(request, env);
     if (url.pathname === "/api/health") {
       return json({ service: "removal-inspector-delivery", status: "ok" });
     }
