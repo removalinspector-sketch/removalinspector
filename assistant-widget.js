@@ -162,60 +162,48 @@
   root.querySelector(".ri-close").addEventListener("click",()=>{shell.classList.remove("ri-open");launch.setAttribute("aria-expanded","false");launch.focus();});
   function add(text,who){const el=document.createElement("div");el.className="ri-msg "+(who==="user"?"ri-user":"ri-bot");el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}
   function renderAssistant(el,reply){
-    const match=reply.match(/https:\/\/wa\.me\/27757931848(?:\?text=[^\s)<>]*)?/i);
-    if(!match){el.textContent=reply;return;}
-    const clean=reply.replace(match[0],"").replace(/[ \t]+\n/g,"\n").trim();
-    el.textContent=clean;
-    let url;
-    try{url=new URL(match[0]);}catch{el.textContent=reply;return;}
-    if(url.hostname!=="wa.me"||url.pathname!=="/27757931848"){el.textContent=reply;return;}
-    const button=document.createElement("a");
-    button.className="ri-whatsapp-action";button.href=url.href;button.target="_blank";button.rel="noopener noreferrer";
-    button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.12 0C5.58 0 .25 5.32.25 11.86c0 2.09.55 4.13 1.59 5.93L.15 24l6.38-1.67a11.9 11.9 0 0 0 5.59 1.42h.01c6.54 0 11.87-5.32 11.87-11.86 0-3.17-1.24-6.15-3.48-8.41ZM12.13 21.7h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.78.99 1.01-3.69-.23-.38a9.83 9.83 0 0 1-1.51-5.18c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88Zm5.43-7.4c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.13-.27-.2-.57-.35Z"/></svg><span>Continue on WhatsApp</span>';
-    el.appendChild(document.createElement("br"));el.appendChild(button);
+    const matches=[...reply.matchAll(/https:\/\/(?:wa\.me\/27757931848(?:\?text=[^\s)<>]*)?|payf\.st\/[a-z0-9]+)/gi)];
+    if(!matches.length){el.textContent=reply;return;}
+    el.textContent=reply.replace(/https:\/\/(?:wa\.me\/27757931848(?:\?text=[^\s)<>]*)?|payf\.st\/[a-z0-9]+)/gi,"").replace(/[ \t]+\n/g,"\n").trim();
+    const allowedPayFast=new Set(["nkq21","wruhd","obtch","xcztv","sq6ow","rwxl4"]);
+    matches.forEach(match=>{
+      let url;try{url=new URL(match[0]);}catch{return;}
+      let label="";
+      if(url.hostname==="wa.me"&&url.pathname==="/27757931848"){label="Continue on WhatsApp";}
+      else if(url.hostname==="payf.st"&&allowedPayFast.has(url.pathname.replace(/^\//,""))){label="Continue to secure PayFast checkout";}
+      else return;
+      const button=document.createElement("a");
+      button.className="ri-whatsapp-action";
+      button.href=url.href;
+      button.target="_blank";
+      button.rel="noopener noreferrer";
+      button.textContent=label;
+      el.appendChild(document.createElement("br"));
+      el.appendChild(button);
+    });
     requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;});
   }
-  // Four-by-four consultative intake: after the opening problem, ask WHY NOW,
-  // CONSEQUENCE, PREVIOUS ATTEMPTS and DECISION-MAKER, one question per turn.
-  const intakeQuestions = {
-    en: ["What made you look into this now?","If this remains unresolved, how could it affect you?","What have you already tried, and what happened?","Are you making this decision yourself, or does someone else need to be involved?"],
-    zu: ["Yini ekwenze wafuna ukulungisa le ndaba manje?","Uma kungashintshi lutho, lokho kungakuphazamisa kanjani?","Usuzamile ukwenzani kuze kube manje, futhi kwenzekeni?","Ingabe nguwe ozothatha isinqumo, noma kukhona omunye okudingeka axoxisane nawe?"],
-    af: ["Wat het jou nou laat besluit om dit aan te spreek?","As niks verander nie, hoe kan dit jou raak?","Wat het jy tot dusver probeer, en wat was die uitkoms?","Neem jy self die besluit, of moet iemand anders ook daaroor saam besluit?"]
-  };
-  let intakeStep = 0;
-  let intakeStarted = false;
+  // The AI service runs the four-question discovery, answers direct questions,
+  // recommends the relevant kit, and can issue approved PayFast checkout links.
   function addHistory(role,content){history.push({role,content});}
   async function send(text){
     const clean=text.trim();if(!clean)return;
     add(clean,"user");addHistory("user",clean);input.value="";
+    root.querySelector(".ri-quick").hidden=true;
     input.disabled=true;root.querySelector(".ri-send").disabled=true;
-    if(!intakeStarted){
-      // Customer's first answer is Question 1: the problem.
-      intakeStarted=true;
-      // Quick-start prompts are only for the opening issue; hide them once
-      // the guided four-question discovery flow begins to prevent accidental
-      // extra answers being inserted mid-assessment.
-      root.querySelector(".ri-quick").hidden=true;
-      const question=intakeQuestions[selectedLanguage][0];
-      addHistory("assistant",question);add(question,"assistant");intakeStep=1;
-      input.disabled=false;root.querySelector(".ri-send").disabled=false;input.focus();return;
-    }
-    if(intakeStep<4){
-      const question=intakeQuestions[selectedLanguage][intakeStep];
-      addHistory("assistant",question);add(question,"assistant");intakeStep++;
-      input.disabled=false;root.querySelector(".ri-send").disabled=false;input.focus();return;
-    }
-    // The visitor has now answered the opening problem plus all four discovery
-    // questions. Send the actual conversation; the Worker system prompt handles
-    // the summary, next step and permission-based product explanation.
     const pending=add("Thinking…","assistant");
     try{
-      const res=await fetch("/api/assistant",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:history.slice(-14),analyticsConsent:riConsent,sessionId:riSession,language:selectedLanguage})});
-      const data=await res.json();if(data.reply)renderAssistant(pending,data.reply);else pending.textContent=data.error||"Sorry, I could not respond. Please contact WhatsApp support.";
-      if(data.reply)addHistory("assistant",data.reply);
+      const res=await fetch("/api/assistant",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:history.slice(-10),analyticsConsent:riConsent,sessionId:riSession,language:selectedLanguage})});
+      const data=await res.json();
+      if(data.reply){renderAssistant(pending,data.reply);addHistory("assistant",data.reply);}
+      else pending.textContent=data.error||"Sorry, I could not respond. Please contact WhatsApp support.";
       requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;});
-    }catch(e){pending.textContent="The assistant is temporarily unavailable. Please contact WhatsApp support at 075 793 1848.";requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;});}
-    finally{input.disabled=false;root.querySelector(".ri-send").disabled=false;input.focus();}
+    }catch(e){
+      pending.textContent="The assistant is temporarily unavailable. Please contact WhatsApp support at 075 793 1848.";
+      requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;});
+    }finally{
+      input.disabled=false;root.querySelector(".ri-send").disabled=false;input.focus();
+    }
   }
   form.addEventListener("submit",e=>{e.preventDefault();send(input.value);});
   root.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.prompt)));
