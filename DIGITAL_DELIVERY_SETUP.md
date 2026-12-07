@@ -8,7 +8,7 @@
 - PayFast ITN endpoint: `https://removalinspector.co.za/api/payfast-itn`
 - Product download endpoint: `https://removalinspector.co.za/api/download`
 
-The six product ZIPs are stored privately in R2. The website does not publish the paid ZIP files.
+The six existing text-based ZIP packs are stored privately in R2. The newer interactive HTML product files uploaded on 7 December 2026 have been packaged separately for replacement, but are not yet in R2. Upload the six replacement ZIPs to the exact object keys in the upload map before advertising those HTML pages as the delivered products. The website does not publish paid ZIP files.
 
 ## Product mapping
 | Price | Product | R2 object key | PayFast link |
