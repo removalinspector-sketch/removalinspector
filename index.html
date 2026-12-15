@@ -611,6 +611,41 @@ footer{background:#102A43;color:#EAF2F8}
   .match-panel{position:relative;top:auto}
 }
 
+
+/* ---------- Premium belief-led brand layer ---------- */
+:root{--ink-premium:#0b2033;--emerald-premium:#0c9b70;--paper-premium:#f5f8f7}
+.brand-name .t1{color:#e6fff5;letter-spacing:.075em}
+.brand-name .t2{color:#8ed9bd}
+header{background:rgba(8,27,43,.94);border-bottom-color:rgba(16,185,129,.18)}
+.announce{background:#0b2033;color:#d3e5e0;border-bottom-color:rgba(16,185,129,.2)}
+.announce b{color:#75dfb5}
+.brand-promise{display:inline-flex;align-items:center;gap:9px;color:#0c9b70;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+.brand-promise:before{content:"";width:28px;height:1px;background:#0c9b70}
+.belief-section{background:#0b2033;color:#f5fbf8;overflow:hidden}
+.belief-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 15%,rgba(16,185,129,.18),transparent 42%),linear-gradient(120deg,transparent 60%,rgba(255,255,255,.025));pointer-events:none}
+.belief-layout{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;position:relative}
+.belief-kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#83daba;font-weight:800}
+.belief-title{font-family:Georgia,serif;font-size:clamp(34px,5vw,58px);font-weight:500;line-height:1.05;letter-spacing:-.035em;margin:16px 0 20px}
+.belief-title em{color:#80dfb8;font-style:italic}
+.belief-copy{font-size:15px;color:#c2d6d0;line-height:1.85;max-width:560px}
+.belief-list{display:grid;gap:12px}
+.belief-item{display:flex;gap:14px;align-items:flex-start;padding:17px 18px;border:1px solid rgba(159,221,197,.18);border-radius:13px;background:rgba(255,255,255,.045)}
+.belief-item .mark{color:#7fe0b6;font-size:18px;line-height:1.2}
+.belief-item strong{display:block;color:#f5fbf8;font-size:14px;margin-bottom:3px}
+.belief-item span{display:block;color:#b6ccc5;font-size:12px;line-height:1.6}
+.truth-section{background:#eef4f1}
+.truth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.truth-card{background:#fff;border:1px solid rgba(11,32,51,.1);border-radius:16px;padding:24px;min-height:220px;display:flex;flex-direction:column;box-shadow:0 12px 35px rgba(11,32,51,.045)}
+.truth-number{font-size:10px;letter-spacing:.18em;color:#0c9b70;font-weight:800;text-transform:uppercase}
+.truth-card h3{font-family:Georgia,serif;font-size:23px;line-height:1.2;font-weight:500;color:#102a3b;margin:16px 0 10px}
+.truth-card p{font-size:13px;line-height:1.75;color:#5b6f78;flex:1}
+.truth-card a{display:inline-flex;align-items:center;gap:7px;color:#087c5a;font-size:12px;font-weight:800;margin-top:18px}
+.ritual-band{margin-top:24px;padding:22px 24px;border-radius:14px;background:#0b2033;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.ritual-band strong{display:block;font-family:Georgia,serif;font-size:22px;font-weight:500}
+.ritual-band span{display:block;color:#bdd3ca;font-size:12px;margin-top:4px}
+.ritual-band .ritual-label{color:#83daba;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:5px}
+@media(max-width:760px){.belief-layout{grid-template-columns:1fr;gap:28px}.truth-grid{grid-template-columns:1fr}.ritual-band{align-items:flex-start;flex-direction:column}.belief-section{padding:58px 0}}
+
 </style>
 
 <script type="application/ld+json">
@@ -665,6 +700,7 @@ footer{background:#102A43;color:#EAF2F8}
       <a href="#checker" data-sec="checker">Free Checker</a>
       <a href="#kits" data-sec="kits">DIY Kits</a>
       <a href="#how" data-sec="how">How It Works</a>
+      <a href="#beliefs" data-sec="beliefs">Our Beliefs</a>
       <a href="#about" data-sec="about">About &amp; Trust</a>
       <a href="#delivery" data-sec="delivery">Free Help</a>
       <a href="#faq" data-sec="faq">FAQ</a>
@@ -686,6 +722,7 @@ footer{background:#102A43;color:#EAF2F8}
   <a href="#checker">Free Checker</a>
   <a href="#kits">DIY Kits</a>
   <a href="#how">How It Works</a>
+  <a href="#beliefs">Our Beliefs</a>
   <a href="#about">About &amp; Trust</a>
   <a href="#delivery">Free Help</a>
   <a href="#faq">FAQ</a>
@@ -697,9 +734,10 @@ footer{background:#102A43;color:#EAF2F8}
 <section class="hero" id="top" style="padding-top:56px">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow"><span class="pulse"></span>Free educational check · No bureau access · No login</span>
-      <h1 class="hero-title">Free Credit Profile Guidance Checker South Africa<br><span class="grad">Understand Your Credit Report</span></h1>
-      <p class="hero-sub">Understand adverse information (historically called “blacklisting”), debt-review flags, judgments and paid-up accounts. You can challenge inaccurate credit-report information when you have a genuine basis and supporting evidence. This free educational checker does not access your credit report or contact a bureau. Select the issue you want to understand to receive free educational guidance and practical checks. The tracker is an organisational aid, not a promise about processing times or outcomes.</p>
+      <span class="eyebrow"><span class="pulse"></span>South African consumer credit education</span>
+      <div class="brand-promise">Know your credit · Understand your rights</div>
+      <h1 class="hero-title">Your credit profile.<br><span class="grad">Your right to understand.</span></h1>
+      <p class="hero-sub">Start with clear, practical education about adverse information (historically called “blacklisting”), debt-review flags, judgments and paid-up accounts. Use our free South African credit-profile guidance checker to understand common entries, identify useful questions and organise your next steps. It does not access your credit report or contact a bureau. Inaccurate information may be challenged where there is a genuine basis and supporting evidence; no outcome is guaranteed.</p>
 
       <!-- Wizard steps -->
       <div class="wizard-steps" id="wizardSteps">
@@ -837,6 +875,42 @@ footer{background:#102A43;color:#EAF2F8}
 </section>
 
 <!-- How it works / Timeline -->
+
+<section id="beliefs" class="belief-section">
+  <div class="wrap belief-layout">
+    <div class="reveal">
+      <span class="belief-kicker">What we stand for</span>
+      <h2 class="belief-title">Financial clarity should never be a <em>privilege.</em></h2>
+      <p class="belief-copy">A credit profile can affect important decisions. Every consumer deserves to understand what is recorded, what it means and which questions to ask. Removal Inspector exists to make that knowledge easier to access — without fear, pressure or false promises.</p>
+    </div>
+    <div class="belief-list reveal">
+      <div class="belief-item"><span class="mark">01</span><div><strong>Understand before you act.</strong><span>Know what an entry means before deciding what to do about it.</span></div></div>
+      <div class="belief-item"><span class="mark">02</span><div><strong>Evidence over assumptions.</strong><span>Check dates, balances, account details and supporting documents.</span></div></div>
+      <div class="belief-item"><span class="mark">03</span><div><strong>Rights without false promises.</strong><span>Learn about legitimate options. No guaranteed removals or instant fixes.</span></div></div>
+      <div class="belief-item"><span class="mark">04</span><div><strong>Education before a sale.</strong><span>Free information comes first. Paid DIY resources are optional and clearly described.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="truth-section" id="credit-truth">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">The Credit Truth Series</span>
+      <h2 class="sec-title">Less confusion. <em>Better questions.</em></h2>
+      <p class="sec-sub">A recurring education series built around the credit-profile questions South Africans actually need to understand.</p>
+    </div>
+    <div class="truth-grid">
+      <article class="truth-card reveal"><span class="truth-number">Credit Truth · 001</span><h3>“Blacklisted” — what does it really mean?</h3><p>Learn the difference between adverse information, account status and a credit score. The words matter because the next steps depend on the actual entry.</p><a href="/learn/">Explore credit guides <span>→</span></a></article>
+      <article class="truth-card reveal"><span class="truth-number">Credit Truth · 002</span><h3>Paid up, but still showing?</h3><p>A paid account and an updated credit report are not always the same thing. Understand what records to check and what evidence to keep.</p><a href="/learn/settled-account-still-showing/">Understand paid-up accounts <span>→</span></a></article>
+      <article class="truth-card reveal"><span class="truth-number">Credit Truth · 003</span><h3>Debt review: know the status</h3><p>Understand what a debt-review indicator may mean and why the correct clearance process depends on your circumstances and official records.</p><a href="/learn/debt-review-flag-on-credit-report/">Read debt-review guidance <span>→</span></a></article>
+    </div>
+    <div class="ritual-band reveal">
+      <div><span class="ritual-label">Make it a habit</span><strong>Your monthly Credit Clarity Check</strong><span>Review your profile, question unfamiliar entries and keep evidence organised.</span></div>
+      <a href="#checker" class="btn btn-primary">Start your free check <i data-lucide="arrow-right" style="width:16px;height:16px"></i></a>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <div class="sec-head reveal">
