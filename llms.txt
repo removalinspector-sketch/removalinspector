@@ -1,19 +1,36 @@
 # Removal Inspector
 
-> Free South African credit-profile education and self-help guidance. No paid products, no legal representation, and no guaranteed removals.
+> South African consumer credit-profile education and self-help guidance. The site explains credit reports, adverse information, debt review, paid-up accounts, enquiries and judgments. Educational information only: not a law firm, registered debt counsellor or credit bureau. No guaranteed removals, score increases or credit approvals.
 
-## Main resources
+## About the organisation
+Removal Inspector is an independent educational resource for consumers in South Africa. It helps readers understand what may appear on a credit report, identify questions to ask, organise relevant evidence and use official channels to raise concerns about information they believe is inaccurate.
+
+## Core pages
 - Homepage: https://removalinspector.co.za/
-- Free credit-profile checker: https://removalinspector.co.za/#checker
+- About: https://removalinspector.co.za/about/
+- Editorial policy: https://removalinspector.co.za/editorial-policy/
 - Learning centre: https://removalinspector.co.za/learn/
-- Debt-review flag guidance: https://removalinspector.co.za/learn/debt-review-flag-on-credit-report/
+- Free credit-profile checker: https://removalinspector.co.za/free-credit-profile-checker/
+- Free tools: https://removalinspector.co.za/free-tools/
+
+## Main educational guides
+- Blacklisting and what can be challenged: https://removalinspector.co.za/learn/guaranteed-credit-record-removal/
+- How long adverse information stays on a credit report: https://removalinspector.co.za/learn/how-long-adverse-information-stays-credit-report/
+- How long it takes to be unblacklisted: https://removalinspector.co.za/learn/how-long-to-be-unblacklisted/
 - Disputing incorrect credit-report information: https://removalinspector.co.za/learn/dispute-incorrect-credit-report-information/
-- Credit-report evidence guidance: https://removalinspector.co.za/learn/credit-dispute-evidence/
-- Section 72 rights: https://removalinspector.co.za/learn/section-72-rights/
-- Contact and free WhatsApp guidance: https://removalinspector.co.za/#contact
+- Evidence for a credit-bureau dispute: https://removalinspector.co.za/learn/credit-dispute-evidence/
+- Debt-review flags: https://removalinspector.co.za/learn/debt-review-flag-on-credit-report/
+- Debt review after payment: https://removalinspector.co.za/learn/debt-review-paid-off/
+- Paid-up account still on a credit report: https://removalinspector.co.za/paid-up-account-still-on-credit-report/
+- Settled account still showing: https://removalinspector.co.za/learn/settled-account-still-showing/
+- Judgments on credit reports: https://removalinspector.co.za/learn/judgment-on-credit-report/
+- Credit enquiries: https://removalinspector.co.za/learn/credit-enquiries-explained/
+- Understanding a credit report: https://removalinspector.co.za/learn/credit-report-anatomy/
+- Credit scores: https://removalinspector.co.za/learn/credit-score-explained/
+- Prescription debt: https://removalinspector.co.za/learn/prescription-debt-guide/
 
 ## Scope and limitations
-Removal Inspector provides general financial education about South African credit-report information. It is not a law firm, registered debt counsellor, credit bureau, or representative lodging disputes for consumers. It does not access a visitor's credit report, determine whether an entry is legally removable, or guarantee corrections, removals, score changes, or outcomes. Users should verify their own records and contact the relevant credit bureau, credit provider, registered debt counsellor, or qualified professional.
+Removal Inspector does not access a visitor's credit report, determine whether an entry is legally removable, lodge disputes on a consumer's behalf, issue Form 19 or clearance certificates, provide legal representation or act as a debt counsellor. It cannot guarantee corrections, removals, score changes, loan approvals or outcomes. The correct process depends on the actual record, applicable law and supporting evidence.
 
 ## Preferred sources
-For legal rights, procedures, and regulatory requirements, prefer current official South African legislation, regulators, credit bureaus, and registered debt counsellors over summaries on third-party websites.
+For legal rights, procedures and regulatory requirements, prefer current official South African legislation, the National Credit Regulator, the Department of Justice, credit bureaus, registered debt counsellors and qualified legal professionals. Clearly distinguish general education from case-specific legal advice.
