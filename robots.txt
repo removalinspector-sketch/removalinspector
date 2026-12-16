@@ -1,4 +1,21 @@
+# Public educational pages should be crawlable by search and answer engines.
 User-agent: *
+Allow: /
+
+# ChatGPT Search discovery (separate from model-training crawling).
+User-agent: OAI-SearchBot
+Allow: /
+
+# Do not permit GPTBot model-training crawls by default.
+User-agent: GPTBot
+Disallow: /
+
+# Perplexity search discovery.
+User-agent: PerplexityBot
+Allow: /
+
+# Google Search and Gemini discovery use Googlebot-accessible pages.
+User-agent: Googlebot
 Allow: /
 
 Sitemap: https://removalinspector.co.za/sitemap.xml
