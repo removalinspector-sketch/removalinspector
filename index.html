@@ -758,6 +758,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #0b9b70;outline-offset:3p
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Homepage clarity and navigation improvements */
+.selection-hint{font-size:13px;color:var(--muted);margin:-6px 0 14px}
+.nav-links{gap:2px}
+.nav-links a{padding:8px 10px;font-size:12.5px}
+@media(max-width:1100px){.nav-phone{display:none}.nav-links a{padding:8px 7px;font-size:12px}}
+@media(max-width:960px){.nav-links{display:none}}
+@media(max-width:640px){.hero{padding-top:38px!important}.hero-title{font-size:clamp(32px,9vw,42px)}.hero-sub{font-size:15px}.hero-ctas{gap:9px}.hero-ctas .btn{width:100%}.situ-grid{gap:8px}.situ-card{padding:12px}.match-panel{position:relative;top:auto}}
 </style>
 
 <script type="application/ld+json">
@@ -810,19 +818,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #0b9b70;outline-offset:3p
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#checker" data-sec="checker">Free Checker</a>
-      <a href="#kits" data-sec="kits">DIY Kits</a>
-      <a href="#how" data-sec="how">How It Works</a>
-      <a href="#beliefs" data-sec="beliefs">Our Beliefs</a>
-      <a href="#about" data-sec="about">About &amp; Trust</a>
-      <a href="#delivery" data-sec="delivery">Free Help</a>
-      <a href="#faq" data-sec="faq">FAQ</a>
       <a href="/learn/">Credit Guides</a>
-  <a href="/free-tools/">Free Financial Tools</a>
+      <a href="#how" data-sec="how">How It Works</a>
+      <a href="#kits" data-sec="kits">DIY Kits</a>
+      <a href="#faq" data-sec="faq">FAQ</a>
+      <a href="/about/">About Us</a>
       
     </nav>
     <div class="nav-cta">
-      <span class="nav-phone"><i data-lucide="phone" style="width:15px;height:15px"></i>075 793 1848</span>
-      <a href="#kits" class="btn btn-primary btn-sm">View DIY Kits</a>
+      <a href="#checker" class="btn btn-primary btn-sm">Start Free Checker</a>
       <button class="hamburger" id="hamburger" aria-label="Menu"><i data-lucide="menu" style="width:20px;height:20px"></i></button>
     </div>
   </div>
@@ -832,14 +836,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #0b9b70;outline-offset:3p
 <div class="mobile-menu" id="mobileMenu">
   <button class="close" id="menuClose" aria-label="Close"><i data-lucide="x" style="width:20px;height:20px"></i></button>
   <a href="#checker">Free Checker</a>
-  <a href="#kits">DIY Kits</a>
-  <a href="#how">How It Works</a>
-  <a href="#beliefs">Our Beliefs</a>
-  <a href="#about">About &amp; Trust</a>
-  <a href="#delivery">Free Help</a>
-  <a href="#faq">FAQ</a>
   <a href="/learn/">Credit Guides</a>
-  <a href="#kits" class="btn btn-primary" style="margin-top:16px;text-align:center">Free Help</a>
+  <a href="#how">How It Works</a>
+  <a href="#kits">DIY Kits</a>
+  <a href="#faq">Frequently Asked Questions</a>
+  <a href="/about/">About Removal Inspector</a>
+  <a href="/free-tools/">Free Financial Tools</a>
+  <a href="#checker" class="btn btn-primary" style="margin-top:16px;text-align:center">Start Free Checker</a>
 </div>
 
 <!-- Hero -->
@@ -848,15 +851,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #0b9b70;outline-offset:3p
     <div>
       <span class="eyebrow"><span class="pulse"></span>South African consumer credit education</span>
       <div class="brand-promise">Know your credit · Understand your rights</div>
-      <h1 class="hero-title">Your credit profile.<br><span class="grad">Your right to understand.</span></h1>
-      <p class="hero-sub">Start with clear, practical education about adverse information (historically called “blacklisting”), debt-review flags, judgments and paid-up accounts. Use our free South African credit-profile guidance checker to understand common entries, identify useful questions and organise your next steps. It does not access your credit report or contact a bureau. Inaccurate information may be challenged where there is a genuine basis and supporting evidence; no outcome is guaranteed.</p>
-
-      <!-- Wizard steps -->
-      <div class="wizard-steps" id="wizardSteps">
-        <div class="wstep active" data-w="1"><span class="n">1</span>Select<span class="line"></span></div>
-        <div class="wstep" data-w="2"><span class="n">2</span>Match<span class="line"></span></div>
-        <div class="wstep" data-w="3"><span class="n">3</span>Get Guidance</div>
-      </div>
+      <h1 class="hero-title">Understand your credit profile.<br><span class="grad">Know your next step.</span></h1>
+      <p class="hero-sub">Confused by a credit-report entry, debt-review flag, judgment or paid-up account? Start with free, plain-language South African credit education. Our checker helps you understand what to look at and which questions to ask. It does not access your credit report, contact a bureau or guarantee a result.</p>
 
       <div class="hero-ctas">
         <a href="/free-credit-profile-checker/" class="btn btn-primary">Start Free Checker <i data-lucide="arrow-right" style="width:16px;height:16px"></i></a>
@@ -870,31 +866,28 @@ a:focus-visible,button:focus-visible{outline:3px solid #0b9b70;outline-offset:3p
         <span class="item" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:6px 12px; border-radius:999px; font-size:11px;"><i data-lucide="lock"></i>No ID needed to use the checker</span>
       </div>
 
-      <div class="checker-label" id="checker">Step 1 — Select what you see on your credit report</div>
+      <div class="checker-label" id="checker">What do you need help understanding?</div>
+      <p class="selection-hint">Select one or more topics. You can change your choices at any time.</p>
       <div class="situ-grid" id="situGrid">
-        <button class="situ-card" data-kit="k2"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Collections / Attorneys</div><div class="s">Handed over to collections</div></span></button>
-        <button class="situ-card" data-kit="k3"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Arrears / Late payments</div><div class="s">Missed payments listed</div></span></button>
-        <button class="situ-card" data-kit="k5"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Judgement listed</div><div class="s">Court judgement on profile</div></span></button>
-        <button class="situ-card" data-kit="k4"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Debt Review / D-flag</div><div class="s">Under debt review flag</div></span></button>
-        <button class="situ-card" data-kit="k1"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Too many enquiries</div><div class="s">Hard enquiries on record</div></span></button>
-        <button class="situ-card" data-kit="k1"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">"Blacklisted" wording</div><div class="s">Sees blacklisted text</div></span></button>
-        <button class="situ-card" data-kit="k3"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Paid up but still negative</div><div class="s">Check balance, status and dates</div></span></button>
-        <button class="situ-card" data-kit="k2"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Old / Prescribed debt</div><div class="s">Age alone does not prove prescription</div></span></button>
-        <button class="situ-card" data-kit="k6"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Multiple issues across listed topics</div><div class="s">Choose the relevant topics</div></span></button>
-        <button class="situ-card" data-kit="k6"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Not sure / Multiple</div><div class="s">Unsure or multiple issues</div></span></button>
+        <button class="situ-card" data-kit="k1"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">An entry I do not understand</div><div class="s">Unfamiliar wording or credit enquiries</div></span></button>
+        <button class="situ-card" data-kit="k3"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">I have paid, but it still shows</div><div class="s">Paid-up account or incorrect balance</div></span></button>
+        <button class="situ-card" data-kit="k4"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Debt review is still showing</div><div class="s">Understand your current status</div></span></button>
+        <button class="situ-card" data-kit="k5"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">There is a judgment on my report</div><div class="s">Check the details and documents</div></span></button>
+        <button class="situ-card" data-kit="k2"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">Collections or an old debt</div><div class="s">Understand the account history</div></span></button>
+        <button class="situ-card" data-kit="k6"><span class="situ-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="situ-txt"><div class="t">I am not sure / several issues</div><div class="s">Start with general guidance</div></span></button>
       </div>
     </div>
 
     <!-- Matched panel -->
     <aside class="match-panel">
       <div class="match-head">
-        <span class="lbl"><i data-lucide="sparkles" style="width:14px;height:14px"></i>Situation Engine · Step 2</span>
+        <span class="lbl"><i data-lucide="book-open" style="width:14px;height:14px"></i>Your free starting point</span>
         <span class="match-count" id="matchCount">0 selected</span>
       </div>
       <div class="match-empty" id="matchEmpty">
         <div class="icon-box"><i data-lucide="mouse-pointer-click" style="width:24px;height:24px"></i></div>
-        <div class="big">Select your situation</div>
-        <div class="small">Choose the issue you want help understanding.<br>We’ll suggest a relevant free guidance — you can discuss it with us before deciding.</div>
+        <div class="big">Your guidance will appear here</div>
+        <div class="small">Choose a topic on the left. We’ll show a useful place to start and what information to check next.</div>
       </div>
       <div class="match-result" id="matchResult">
         <div class="conf-row">
@@ -916,7 +909,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #0b9b70;outline-offset:3p
           <a href="/free-credit-profile-checker/" class="btn btn-primary" id="mrBuy">Open detailed checker <i data-lucide="arrow-right" style="width:15px;height:15px"></i></a>
           <a href="#how" class="btn btn-ghost">How it works</a>
         </div>
-        <div class="match-note">Suggested starting point only — this checker does not read your credit report or confirm whether an entry can be changed. For more tailored next steps, use the <a href="/free-credit-profile-checker/">detailed four-question checker</a>. </div>
+        <div class="match-note">This is general education, not a diagnosis of your credit report. For a more detailed guided check, use the <a href="/free-credit-profile-checker/">free credit-profile checker</a>.</div>
       </div>
       <div class="panel-badges">
         <div class="panel-badge"><div class="v">FREE</div><div class="k">Educational guidance</div></div>
