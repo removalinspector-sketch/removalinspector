@@ -1352,6 +1352,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #0b9b70;outline-offset:3p
     if(countersDone) return; countersDone = true;
     document.querySelectorAll('.stat .num').forEach(function(el){
       var target = parseInt(el.getAttribute('data-count'),10);
+      if(!Number.isFinite(target)) return;
       var suffix = el.getAttribute('data-suffix') || '';
       var start = performance.now(); var dur = 1400;
       function tick(now){
